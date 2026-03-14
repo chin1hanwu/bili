@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<net version="1.9" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+    <!-- 基础十字路口网络文件 -->
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,200.00,200.00" origBoundary="-10000000000.00,-10000000000.00,10000000000.00,10000000000.00" projParameter="!" />
+    
+    <!-- 定义交通信号灯 -->
+    <tlLogic id="center" type="static" programID="0" offset="0">
+        <phase duration="31" state="GGgrrrGGgrrr"/>
+        <phase duration="4" state="yygrrryyGrrr"/>
+        <phase duration="31" state="rrrGGgrrrGGg"/>
+        <phase duration="4" state="rrryygrrryyg"/>
+    </tlLogic>
+
+    <!-- 定义节点 -->
+    <junction id="center" type="traffic_light" x="100.00" y="100.00" incLanes="north_to_center_0 east_to_center_0 south_to_center_0 west_to_center_0" intLanes=":center_0_0 :center_1_0 :center_2_0 :center_3_0 :center_4_0 :center_5_0 :center_6_0 :center_7_0 :center_8_0 :center_9_0 :center_10_0 :center_11_0" shape="96.80,109.60 103.20,109.60 103.60,106.80 104.60,104.60 106.80,103.60 109.60,103.20 109.60,96.80 106.80,96.40 104.60,95.40 103.60,93.20 103.20,90.40 96.80,90.40 96.40,93.20 95.40,95.40 93.20,96.40 90.40,96.80 90.40,103.20 93.20,103.60 95.40,104.60 96.40,106.80" radius="5.00">
+        <request index="0" response="000000000000" foes="000100010000" cont="0"/>
+        <request index="1" response="000000000000" foes="111100110000" cont="0"/>
+        <request index="2" response="000011000000" foes="110011110000" cont="0"/>
+        <request index="3" response="000010000000" foes="100010000000" cont="0"/>
+        <request index="4" response="000000000000" foes="100110000111" cont="0"/>
+        <request index="5" response="000000000000" foes="110110000111" cont="0"/>
+        <request index="6" response="000000000000" foes="110000000110" cont="0"/>
+        <request index="7" response="000000111000" foes="100000111110" cont="0"/>
+        <request index="8" response="000000110000" foes="000000110000" cont="0"/>
+        <request index="9" response="000111000000" foes="000111110000" cont="0"/>
+        <request index="10" response="000110001111" foes="000110001111" cont="0"/>
+        <request index="11" response="000100001110" foes="000100001110" cont="0"/>
+    </junction>
+    <junction id="east" type="dead_end" x="200.00" y="100.00" incLanes="center_to_east_0" intLanes="" shape="200.00,100.00 200.00,96.80 200.00,100.00"/>
+    <junction id="north" type="dead_end" x="100.00" y="200.00" incLanes="center_to_north_0" intLanes="" shape="100.00,200.00 103.20,200.00 100.00,200.00"/>
+    <junction id="south" type="dead_end" x="100.00" y="0.00" incLanes="center_to_south_0" intLanes="" shape="100.00,0.00 96.80,0.00 100.00,0.00"/>
+    <junction id="west" type="dead_end" x="0.00" y="100.00" incLanes="center_to_west_0" intLanes="" shape="0.00,100.00 0.00,103.20 0.00,100.00"/>
+
+    <!-- 定义连接 -->
+    <connection from="east_to_center" to="center_to_north" fromLane="0" toLane="0" via=":center_3_0" tl="center" linkIndex="3" dir="r" state="o"/>
+    <connection from="east_to_center" to="center_to_west" fromLane="0" toLane="0" via=":center_4_0" tl="center" linkIndex="4" dir="s" state="o"/>
+    <connection from="east_to_center" to="center_to_south" fromLane="0" toLane="0" via=":center_5_0" tl="center" linkIndex="5" dir="l" state="o"/>
+    <connection from="north_to_center" to="center_to_west" fromLane="0" toLane="0" via=":center_0_0" tl="center" linkIndex="0" dir="r" state="o"/>
+    <connection from="north_to_center" to="center_to_south" fromLane="0" toLane="0" via=":center_1_0" tl="center" linkIndex="1" dir="s" state="o"/>
+    <connection from="north_to_center" to="center_to_east" fromLane="0" toLane="0" via=":center_2_0" tl="center" linkIndex="2" dir="l" state="o"/>
+    <connection from="south_to_center" to="center_to_east" fromLane="0" toLane="0" via=":center_6_0" tl="center" linkIndex="6" dir="r" state="o"/>
+    <connection from="south_to_center" to="center_to_north" fromLane="0" toLane="0" via=":center_7_0" tl="center" linkIndex="7" dir="s" state="o"/>
+    <connection from="south_to_center" to="center_to_west" fromLane="0" toLane="0" via=":center_8_0" tl="center" linkIndex="8" dir="l" state="o"/>
+    <connection from="west_to_center" to="center_to_south" fromLane="0" toLane="0" via=":center_9_0" tl="center" linkIndex="9" dir="r" state="o"/>
+    <connection from="west_to_center" to="center_to_east" fromLane="0" toLane="0" via=":center_10_0" tl="center" linkIndex="10" dir="s" state="o"/>
+    <connection from="west_to_center" to="center_to_north" fromLane="0" toLane="0" via=":center_11_0" tl="center" linkIndex="11" dir="l" state="o"/>
+
+    <!-- 定义内部连接 -->
+    <connection from=":center_0_0" to="center_to_west" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":center_1_0" to="center_to_south" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":center_2_0" to="center_to_east" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":center_3_0" to="center_to_north" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":center_4_0" to="center_to_west" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":center_5_0" to="center_to_south" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":center_6_0" to="center_to_east" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":center_7_0" to="center_to_north" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":center_8_0" to="center_to_west" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":center_9_0" to="center_to_south" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":center_10_0" to="center_to_east" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":center_11_0" to="center_to_north" fromLane="0" toLane="0" dir="l" state="M"/>
+
+    <!-- 定义边 -->
+    <edge id="center_to_east" from="center" to="east" priority="1">
+        <lane id="center_to_east_0" index="0" speed="13.89" length="96.80" shape="109.60,98.40 200.00,98.40"/>
+    </edge>
+    <edge id="center_to_north" from="center" to="north" priority="1">
+        <lane id="center_to_north_0" index="0" speed="13.89" length="90.40" shape="101.60,109.60 101.60,200.00"/>
+    </edge>
+    <edge id="center_to_south" from="center" to="south" priority="1">
+        <lane id="center_to_south_0" index="0" speed="13.89" length="90.40" shape="98.40,90.40 98.40,0.00"/>
+    </edge>
+    <edge id="center_to_west" from="center" to="west" priority="1">
+        <lane id="center_to_west_0" index="0" speed="13.89" length="90.40" shape="90.40,101.60 0.00,101.60"/>
+    </edge>
+    <edge id="east_to_center" from="east" to="center" priority="1">
+        <lane id="east_to_center_0" index="0" speed="13.89" length="96.80" shape="200.00,101.60 109.60,101.60"/>
+    </edge>
+    <edge id="north_to_center" from="north" to="center" priority="1">
+        <lane id="north_to_center_0" index="0" speed="13.89" length="90.40" shape="98.40,200.00 98.40,109.60"/>
+    </edge>
+    <edge id="south_to_center" from="south" to="center" priority="1">
+        <lane id="south_to_center_0" index="0" speed="13.89" length="90.40" shape="101.60,0.00 101.60,90.40"/>
+    </edge>
+    <edge id="west_to_center" from="west" to="center" priority="1">
+        <lane id="west_to_center_0" index="0" speed="13.89" length="90.40" shape="0.00,98.40 90.40,98.40"/>
+    </edge>
+</net>
